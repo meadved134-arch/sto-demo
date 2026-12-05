@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
       preloader.classList.add('is-hidden');
       setTimeout(() => {
         preloader.style.display = 'none';
-      }, 420);
+      }, 460);
     };
 
     const scheduleHide = () => {
