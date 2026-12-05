@@ -3,8 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const preloader = document.getElementById('applePreloader');
   if (preloader) {
     const startTs = window.__PRELOADER_T0 || performance.now();
-    const minHoldMs = 650;
-    const maxHoldMs = 2100;
+    const minHoldMs = 750;
+    const maxHoldMs = 2200;
     let closed = false;
 
     const hidePreloader = () => {

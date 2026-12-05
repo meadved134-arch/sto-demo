@@ -1323,14 +1323,12 @@ a {
   background: radial-gradient(circle at 50% 48%, rgba(41, 151, 255, 0.11) 0%, #090b10 46%, #000000 100%);
   opacity: 1;
   visibility: visible;
-  transform: scale(1);
-  transition: opacity 380ms var(--apple-spring), visibility 380ms var(--apple-spring), transform 380ms var(--apple-spring);
+  transition: opacity 280ms ease-out 60ms, visibility 340ms ease-out;
 }
 
 .apple-preloader.is-hidden {
   opacity: 0;
   visibility: hidden;
-  transform: scale(1.03);
   pointer-events: none;
 }
 
@@ -1341,6 +1339,14 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+
+.apple-preloader.is-hidden .apple-preloader__stage {
+  opacity: 0;
+  transform: scale(0.95);
 }
 
 .apple-preloader__ring {
