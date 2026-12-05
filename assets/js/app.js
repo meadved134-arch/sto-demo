@@ -30,6 +30,59 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(hidePreloader, maxHoldMs);
   }
 
+  // 0.5 Sticky Navigation & Mobile Hamburger Menu
+  const navBar = document.querySelector('.apple-nav-bar');
+  const navToggle = document.getElementById('appleNavToggle');
+  const mobileMenu = document.getElementById('appleMobileMenu');
+  const mobileBackdrop = mobileMenu?.querySelector('.apple-mobile-menu__backdrop');
+  const mobileNavLinks = mobileMenu?.querySelectorAll('.apple-mobile-menu__link') || [];
+
+  const syncNavMetrics = () => {
+    if (!navBar) return;
+    const rect = navBar.getBoundingClientRect();
+    const bottomPx = Math.max(52, Math.round(rect.bottom));
+    document.documentElement.style.setProperty('--apple-nav-bottom', `${bottomPx}px`);
+    const island = document.querySelector('.apple-island-wrap');
+    const threshold = island ? Math.max(12, island.offsetHeight - 4) : 16;
+    navBar.classList.toggle('is-stuck', window.scrollY >= threshold);
+  };
+
+  const setMobileMenuOpen = (open) => {
+    if (!mobileMenu || !navToggle) return;
+    if (open) syncNavMetrics();
+    mobileMenu.classList.toggle('is-open', open);
+    navToggle.classList.toggle('is-active', open);
+    navBar?.classList.toggle('is-menu-open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+  };
+
+  if (navBar) {
+    syncNavMetrics();
+    window.addEventListener('scroll', syncNavMetrics, { passive: true });
+    window.addEventListener('resize', () => {
+      syncNavMetrics();
+      if (window.innerWidth > 768 && mobileMenu?.classList.contains('is-open')) {
+        setMobileMenuOpen(false);
+      }
+    }, { passive: true });
+  }
+
+  if (navToggle && mobileMenu) {
+    navToggle.addEventListener('click', () => {
+      setMobileMenuOpen(!mobileMenu.classList.contains('is-open'));
+    });
+
+    mobileBackdrop?.addEventListener('click', () => setMobileMenuOpen(false));
+    mobileBackdrop?.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+    mobileBackdrop?.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+  }
+
   // 1. iOS Segmented Control Tab Filtering
   const tabs = document.querySelectorAll('.apple-tab');
   const cards = document.querySelectorAll('.apple-service-card');
@@ -120,6 +173,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-open-sheet]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
+      if (mobileMenu?.classList.contains('is-open')) {
+        setMobileMenuOpen(false);
+      }
       const service = btn.getAttribute('data-service') || '';
       openSheet(service);
     });
@@ -136,8 +192,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && sheetBackdrop && sheetBackdrop.classList.contains('is-open')) {
-      closeSheet();
+    if (e.key === 'Escape') {
+      if (sheetBackdrop && sheetBackdrop.classList.contains('is-open')) {
+        closeSheet();
+      } else if (mobileMenu && mobileMenu.classList.contains('is-open')) {
+        setMobileMenuOpen(false);
+      }
     }
   });
 

@@ -14,7 +14,7 @@
   <!-- Critical Preloader Paint -->
   <style>.apple-preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000}.apple-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}</style>
   <!-- Apple Pro System Styles -->
-  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=037e2257">
 </head>
 <body>
 
@@ -57,9 +57,34 @@
       <div class="apple-nav-actions">
         <a href="tel:+79959311510" class="apple-nav-phone">+7 (995) 931-15-10</a>
         <button type="button" class="apple-btn apple-btn-primary apple-btn-sm" data-open-sheet data-service="Общая запись">Запись онлайн</button>
+        <button type="button" class="apple-nav-toggle" id="appleNavToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="appleMobileMenu">
+          <span class="apple-nav-toggle__line"></span>
+          <span class="apple-nav-toggle__line"></span>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="apple-mobile-menu" id="appleMobileMenu" aria-hidden="true">
+    <div class="apple-mobile-menu__backdrop"></div>
+    <nav class="apple-mobile-menu__panel" aria-label="Навигация по разделам">
+      <div class="apple-mobile-menu__list">
+        <a href="#services" class="apple-mobile-menu__link"><span>Услуги и цены</span><span class="apple-mobile-menu__chevron" aria-hidden="true">&rsaquo;</span></a>
+        <a href="#specialty" class="apple-mobile-menu__link"><span>АКПП, МКПП и сцепление</span><span class="apple-mobile-menu__chevron" aria-hidden="true">&rsaquo;</span></a>
+        <a href="#protocols" class="apple-mobile-menu__link"><span>Стандарты</span><span class="apple-mobile-menu__chevron" aria-hidden="true">&rsaquo;</span></a>
+        <a href="#reviews" class="apple-mobile-menu__link"><span>Отзывы</span><span class="apple-mobile-menu__chevron" aria-hidden="true">&rsaquo;</span></a>
+        <a href="#contacts" class="apple-mobile-menu__link"><span>Контакты</span><span class="apple-mobile-menu__chevron" aria-hidden="true">&rsaquo;</span></a>
+      </div>
+      <div class="apple-mobile-menu__footer">
+        <div class="apple-mobile-menu__contact">
+          <a href="tel:+79959311510" class="apple-mobile-menu__phone">+7 (995) 931-15-10</a>
+          <span class="apple-mobile-menu__hours">пн-пт 08:00–20:00; сб 09:00–18:00</span>
+        </div>
+        <button type="button" class="apple-btn apple-btn-primary" style="width: 100%;" data-open-sheet data-service="Общая запись">Записаться на ремонт</button>
+      </div>
+    </nav>
+  </div>
 
   <!-- Hero Section (Apple Pro Split Layout) -->
   <section class="apple-hero">
@@ -74,7 +99,6 @@
             <button type="button" class="apple-btn apple-btn-primary" data-open-sheet data-service="Общая запись">Записаться на ремонт</button>
             <a href="tel:+79959311510" class="apple-btn apple-btn-frosted">Позвонить мастеру</a>
           </div>
-          
         </div>
 
         <div class="apple-hero-card">
@@ -493,6 +517,6 @@
   </div>
 
   
-  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/app.js?v=9212afb3"></script>
 </body>
 </html>
