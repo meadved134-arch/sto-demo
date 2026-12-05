@@ -11,10 +11,24 @@
   <meta property="og:image" content="https://meadved134-arch.github.io/sto-demo/assets/img/spec-transmission.webp">
   <meta property="og:url" content="https://meadved134-arch.github.io/sto-demo/abstek/">
 
+  <!-- Critical Preloader Paint -->
+  <style>.apple-preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000}.apple-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}</style>
   <!-- Apple Pro System Styles -->
   <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body>
+
+  <!-- Branded Preloader Screen -->
+  <div class="apple-preloader" id="applePreloader" aria-hidden="true">
+    <div class="apple-preloader__stage">
+      <span class="apple-preloader__ring apple-preloader__ring--outer"></span>
+      <span class="apple-preloader__ring apple-preloader__ring--inner"></span>
+      <div class="apple-preloader__brand">
+        <span class="apple-logo__num">А</span><span class="apple-logo__rest">бстек</span>
+      </div>
+    </div>
+  </div>
+  <script>window.__PRELOADER_T0=performance.now();setTimeout(function(){var p=document.getElementById('applePreloader');if(p)p.classList.add('is-hidden');},2600);</script>
 
   <!-- Apple Dynamic Island Live Status -->
   <div class="apple-island-wrap">
@@ -29,7 +43,7 @@
   <header class="apple-nav-bar">
     <div class="container apple-nav-inner">
       <a href="#" class="apple-logo" aria-label="Абстек">
-        <span class="apple-logo__num" style="font-size:23px;">А</span><span class="apple-logo__rest">бстек</span>
+        <span class="apple-logo__num">А</span><span class="apple-logo__rest">бстек</span>
       </a>
 
       <nav class="apple-menu">

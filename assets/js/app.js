@@ -1,4 +1,35 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Branded Preloader Dismissal
+  const preloader = document.getElementById('applePreloader');
+  if (preloader) {
+    const startTs = window.__PRELOADER_T0 || performance.now();
+    const minHoldMs = 650;
+    const maxHoldMs = 2100;
+    let closed = false;
+
+    const hidePreloader = () => {
+      if (closed) return;
+      closed = true;
+      preloader.classList.add('is-hidden');
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 420);
+    };
+
+    const scheduleHide = () => {
+      const elapsed = performance.now() - startTs;
+      const wait = Math.max(0, minHoldMs - elapsed);
+      setTimeout(hidePreloader, wait);
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleHide();
+    } else {
+      window.addEventListener('load', scheduleHide, { once: true });
+    }
+    setTimeout(hidePreloader, maxHoldMs);
+  }
+
   // 1. iOS Segmented Control Tab Filtering
   const tabs = document.querySelectorAll('.apple-tab');
   const cards = document.querySelectorAll('.apple-service-card');

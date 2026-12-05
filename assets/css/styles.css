@@ -1311,3 +1311,158 @@ a {
   margin-bottom: 14px;
   line-height: 1.4;
 }
+
+/* Branded Dual-Ring Preloader */
+.apple-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 48%, rgba(41, 151, 255, 0.11) 0%, #090b10 46%, #000000 100%);
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition: opacity 380ms var(--apple-spring), visibility 380ms var(--apple-spring), transform 380ms var(--apple-spring);
+}
+
+.apple-preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.apple-preloader__stage {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apple-preloader__ring {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.apple-preloader__ring--outer {
+  inset: 0;
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.08);
+  border-top-color: var(--apple-blue);
+  border-right-color: rgba(41, 151, 255, 0.45);
+  box-shadow: 0 0 28px rgba(41, 151, 255, 0.16);
+  animation: apple-spin-cw 1.25s linear infinite;
+}
+
+.apple-preloader__ring--inner {
+  inset: 10px;
+  border-width: 1.5px;
+  border-color: rgba(255, 255, 255, 0.05);
+  border-bottom-color: rgba(245, 245, 247, 0.85);
+  border-left-color: rgba(245, 245, 247, 0.3);
+  animation: apple-spin-ccw 1.95s linear infinite;
+}
+
+.apple-preloader__brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  text-align: center;
+  max-width: 148px;
+  padding: 0 8px;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.apple-preloader__brand .apple-logo__num {
+  font-size: 22px;
+}
+
+.apple-preloader__brand .apple-logo__rest {
+  font-size: 18px;
+  margin-left: 0;
+}
+
+.apple-preloader__brand--sm .apple-logo__num {
+  font-size: 18px;
+}
+
+.apple-preloader__brand--sm .apple-logo__rest {
+  font-size: 15px;
+}
+
+.apple-preloader__brand--xs {
+  max-width: 142px;
+}
+
+.apple-preloader__brand--xs .apple-logo__num {
+  font-size: 15px;
+}
+
+.apple-preloader__brand--xs .apple-logo__rest {
+  font-size: 13px;
+}
+
+@keyframes apple-spin-cw {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes apple-spin-ccw {
+  to { transform: rotate(-360deg); }
+}
+
+@media (max-width: 768px) {
+  .apple-preloader__stage {
+    width: 162px;
+    height: 162px;
+  }
+
+  .apple-preloader__ring--inner {
+    inset: 8px;
+  }
+
+  .apple-preloader__brand {
+    max-width: 124px;
+  }
+
+  .apple-preloader__brand .apple-logo__num {
+    font-size: 19px;
+  }
+
+  .apple-preloader__brand .apple-logo__rest {
+    font-size: 15.5px;
+  }
+
+  .apple-preloader__brand--sm .apple-logo__num {
+    font-size: 16px;
+  }
+
+  .apple-preloader__brand--sm .apple-logo__rest {
+    font-size: 13.5px;
+  }
+
+  .apple-preloader__brand--xs .apple-logo__num {
+    font-size: 13.5px;
+  }
+
+  .apple-preloader__brand--xs .apple-logo__rest {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-preloader__ring--outer,
+  .apple-preloader__ring--inner {
+    animation: none;
+    border-color: rgba(41, 151, 255, 0.5);
+  }
+}
