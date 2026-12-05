@@ -1320,7 +1320,8 @@ a {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: radial-gradient(circle at 50% 48%, rgba(41, 151, 255, 0.12) 0%, #090b10 46%, #000000 100%);
+  background-color: #000000;
+  background-image: radial-gradient(circle at 50% 48%, rgba(41, 151, 255, 0.14) 0%, rgba(9, 11, 16, 0.94) 46%, #000000 100%);
   opacity: 1;
   visibility: visible;
   transition: opacity 260ms ease-out 160ms, visibility 420ms ease-out;
